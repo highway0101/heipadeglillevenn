@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Italia 2026 — Milan · Florence · Rome · Naples</title>
+<meta name="description" content="Family trip planner for six: cheap activities, halal and vegetarian food, rentals, beaches and museums across Milan, Florence, Rome and Naples — priced in NOK, with live distance from where you are.">
+<meta name="theme-color" content="#12101f">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇹</text></svg>">
+</head>
+<body>
+
+<!-- ══════════ header ══════════ -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="wrap hero-in">
+    <div class="brand">
+      <span class="flag">🇮🇹</span>
+      <div>
+        <h1>Italia 2026</h1>
+        <p class="sub">Milano · Firenze · Roma · Napoli — for the six of us</p>
+      </div>
+    </div>
+
+    <p class="hero-lede">
+      Everything cheap, fun and genuinely good in our four cities: activities, museums, beaches,
+      boats and bikes, plus halal and vegetarian places worth eating at.
+      <strong>Every price is the real total for our family, in kroner.</strong>
+    </p>
+
+    <!-- search -->
+    <div class="searchbar">
+      <span class="s-ico" aria-hidden="true">🔎</span>
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search anything — halal, boat, beach, free, pizza, museum, Naples…"
+             aria-label="Search activities, food and experiences">
+      <button id="q-clear" class="s-clear" aria-label="Clear search">✕</button>
+    </div>
+
+    <div class="suggests">
+      <span class="s-label">Try:</span>
+      <button class="chip ghost sm" data-suggest="halal">☪︎ halal</button>
+      <button class="chip ghost sm" data-suggest="vegetarian">🌱 vegetarian</button>
+      <button class="chip ghost sm" data-suggest="free">🆓 free</button>
+      <button class="chip ghost sm" data-suggest="swim">🏊 swim</button>
+      <button class="chip ghost sm" data-suggest="boat">⛵ boat</button>
+      <button class="chip ghost sm" data-suggest="bike">🚲 bike</button>
+      <button class="chip ghost sm" data-suggest="pizza">🍕 pizza</button>
+      <button class="chip ghost sm" data-suggest="museum">🏛️ museum</button>
+      <button class="chip ghost sm" data-suggest="sunset">🌅 sunset</button>
+      <button class="chip ghost sm" data-suggest="day-trip">🚆 day trip</button>
+    </div>
+
+    <div class="hero-actions">
+      <button id="gps" class="btn btn-gps">📍 Turn on location</button>
+      <button id="settings-toggle" class="btn" aria-expanded="false" aria-controls="settings">⚙️ Party &amp; currency</button>
+    </div>
+
+    <!-- settings popover -->
+    <div id="settings" class="settings" hidden>
+      <div class="set-row">
+        <label>Adults <input id="adults" type="number" min="0" max="12" step="1"></label>
+        <label>Children <input id="kids" type="number" min="0" max="12" step="1"></label>
+        <span class="set-note">Party size: <b id="party-label">6 people</b></span>
+      </div>
+      <div class="set-row">
+        <label>NOK per € <input id="rate" type="number" min="1" max="30" step="0.1"></label>
+        <span class="set-note">All prices are converted from euros at this rate. Update it to whatever your card is giving you.</span>
+      </div>
+      <div class="set-row">
+        <span class="set-note">No location yet? Preview distances from a city centre:</span>
+        <span id="sim-chips" class="sim-chips"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ cities ══════════ -->
+<section class="wrap section">
+  <h2 class="sec-title">Where we're going</h2>
+  <div id="city-cards" class="citycards"></div>
+</section>
+
+<!-- ══════════ near me ══════════ -->
+<section id="nearby" class="wrap section nearby" hidden>
+  <div class="sec-head">
+    <div>
+      <h2 id="nearby-title" class="sec-title">Closest to you right now</h2>
+      <p id="nearby-sub" class="sec-sub"></p>
+    </div>
+    <span class="live-dot">live</span>
+  </div>
+  <div id="nearby-strip" class="strip"></div>
+</section>
+
+<!-- ══════════ filters + results ══════════ -->
+<section id="results" class="wrap section">
+  <div class="sec-head">
+    <div>
+      <h2 class="sec-title"><span id="count">0</span> things to do</h2>
+      <p id="count-sub" class="sec-sub"></p>
+    </div>
+    <div class="viewswitch">
+      <button class="chip on" data-view="explore">Explore</button>
+      <button class="chip" data-view="saved">♥ Saved <b id="saved-n">0</b></button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div id="city-chips" class="chips"></div>
+    <div id="cat-chips" class="chips"></div>
+    <div class="chips">
+      <button class="chip diet" data-diet="halal">☪︎ Halal only</button>
+      <button class="chip diet" data-diet="veg">🌱 Vegetarian only</button>
+    </div>
+    <div class="controls">
+      <label class="ctrl">
+        <span>Max <b id="budget-label">any price</b></span>
+        <input id="budget" type="range" min="0" max="700" step="20" value="700">
+      </label>
+      <label class="ctrl">
+        <span>Sort by</span>
+        <select id="sort">
+          <option value="smart">Recommended for us</option>
+          <option value="price">Cheapest first</option>
+          <option value="rating">Best rated</option>
+          <option value="distance" id="sort-dist">Closest to me</option>
+        </select>
+      </label>
+      <div class="plan-pill">Saved plan total <b id="plan-total">0 kr</b></div>
+    </div>
+  </div>
+
+  <p class="legend">
+    <span class="key b-free">FREE</span>
+    <span class="key b-steal">SUPER CHEAP</span>
+    <span class="key b-cheap">Cheap</span>
+    <span class="key b-mid">Mid-range</span>
+    <span class="key b-high">Splurge</span>
+    <em>— red means really cheap. Bands are per person, for our party size.</em>
+  </p>
+
+  <div id="grid" class="grid"></div>
+</section>
+
+<!-- ══════════ deals & events ══════════ -->
+<section class="wrap section">
+  <div class="sec-head">
+    <div>
+      <h2 class="sec-title">Free days, deals &amp; what's on</h2>
+      <p class="sec-sub">Recurring programmes and free-entry days worth planning around. Open each live link to confirm this year's dates.</p>
+    </div>
+  </div>
+  <div id="events" class="events"></div>
+</section>
+
+<footer class="wrap foot-note">
+  <p><strong>Check before you go.</strong> Ticket prices, opening days and festival dates in Italy change every season —
+     every card links to the official site. Halal certification varies by venue: look for the certificate in the window
+     and it never hurts to ask <em>“è halal?”</em>.</p>
+  <p class="small">Each card is drawn as an illustration that always works offline; when you're online a matching
+     photo loads over it from Wikipedia. On restaurant cards that photo shows the <em>cuisine</em>, not the venue.
+     Your location never leaves your phone — distances are worked out on the device.</p>
+</footer>
+
+<!-- ══════════ detail sheet ══════════ -->
+<div id="sheet" class="sheet" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="sheet-card">
+    <button id="sheet-close" class="sheet-close" aria-label="Close">✕</button>
+    <div id="sheet-inner"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/images.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
