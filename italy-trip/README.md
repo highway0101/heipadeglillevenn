@@ -9,13 +9,23 @@ Open `italy-trip/index.html` in any browser. No build step, no server, no depend
 
 ## What it does
 
-**Search** — one bar, searches names, descriptions, tags, neighbourhoods, cuisines and cities at
-once. Every word has to match, so `naples halal` narrows properly. Quick-suggest chips under the
-bar for the common ones. Press `/` anywhere to jump into the search box.
+**Search with autocomplete** — start typing and a dropdown offers four kinds of result:
+an **experience** (“Boats & water”), a **city**, a **theme** (`hidden gem`, `no-licence`), or a
+specific **place**. Picking a place opens it straight away; picking anything else applies it as a
+filter. Arrow keys and Enter work, and `/` anywhere jumps into the box. Free-text search still
+matches names, descriptions, tags, neighbourhoods and cuisines — every word has to match, so
+`naples halal` narrows properly.
 
-**Filters** — city, category (activities, museums, swim & beach, rentals, experiences, food),
-`Halal only`, `Vegetarian only`, a max-price-per-person slider, and four sort modes
-(recommended, cheapest, best rated, closest to me).
+**Experience picker** — sixteen tiles under the search bar for when you know the *kind* of thing
+you want rather than the name: Free & beautiful, Boats & water, Swimming, Halal food, Vegetarian
+food, Cheap eats, Art & museums, Ancient & ruins, Bikes & wheels, With the kids, Rainy or too hot,
+Sunset & evening, Day trips, Markets & street, Everything free, Must-do. Each shows its count. Tap
+to apply, tap again to clear.
+
+**Filters** — city chips in a sticky toolbar, plus a collapsible panel for type (sights, museums,
+boats, swim, wheels, day trips, food), `Halal only`, `Vegetarian only` and a max-price-per-person
+slider. Everything active shows as a removable chip with a **Clear all**, so you can always see
+why the list looks the way it does. Four sort modes: recommended, cheapest, best rated, closest.
 
 **Prices in NOK, for six** — every card shows what the whole family actually pays, worked out from
 adult and child prices. Change the party split (adults/children) and the €→NOK rate in
@@ -42,9 +52,10 @@ panel has simulate-a-city buttons so you can preview distances from each city ce
 **Saved plan** — heart anything; the `♥ Saved` tab keeps them with a running total of what the
 saved list would cost the six of you. Stored in the browser, survives refreshes.
 
-**Deals & what's on** — free-entry days (first Sunday of the month at every state museum, last
-Sunday at the Vatican), the Uffizi afternoon discount, and the recurring summer festivals, each
-linking to the official live programme.
+**Deals & what's on** — 18 entries: free-entry days (first Sunday of the month at every state
+museum, last Sunday at the Vatican, €1 museum night in May), the Uffizi afternoon discount, and
+recurring festivals from Calcio Storico to Napoli Pizza Village, each linking to the official
+live programme.
 
 ---
 
@@ -79,14 +90,19 @@ italy-trip/
 ├── index.html        page shell
 ├── css/styles.css    all styling, responsive + reduced-motion
 └── js/
-    ├── data.js       76 places, 12 events — prices, coordinates, diet tags, tips
-    ├── images.js     SVG illustration engine + lazy Wikipedia photo loader
-    └── app.js        search, filters, geolocation, NOK pricing, detail sheets
+    ├── data.js       157 places, 18 events — prices, coordinates, diet tags, tips
+    ├── images.js     56 SVG illustrations + lazy Wikipedia photo loader
+    └── app.js        experience picker, autocomplete, filters, geolocation, pricing
 ```
 
 To add a place, drop an object into `ITEMS` in `data.js`. `unit` is `'pp'` (per person,
 `priceAdult`/`priceChild`), `'group'` (`groupPrice` + `capacity`, for boats and cars) or `'free'`.
-`scene` picks the illustration, `wiki` picks the photo.
+`scene` picks the illustration, `wiki` picks the photo. The experience tiles are the `MOODS`
+array in `app.js` — each is just a predicate over an item, so a new one is three lines.
+
+**What's in it:** 157 places — Milan 38, Florence 34, Rome 39, Naples 46. **46 of them are free**,
+14 are boats and water (no-licence hire on Como, Bracciano, Capri, Procida and Sorrento, kayaking
+in three cities, ferries and a skippered gozzo), 13 are swimming, 38 are food.
 
 ---
 

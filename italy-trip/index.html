@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Italia 2026 — Milan · Florence · Rome · Naples</title>
-<meta name="description" content="Family trip planner for six: cheap activities, halal and vegetarian food, rentals, beaches and museums across Milan, Florence, Rome and Naples — priced in NOK, with live distance from where you are.">
+<meta name="description" content="Family trip planner for six: cheap activities, free beautiful places, boats, halal and vegetarian food across Milan, Florence, Rome and Naples — priced in NOK, with live distance from where you are.">
 <meta name="theme-color" content="#12101f">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇹</text></svg>">
 </head>
 <body>
 
-<!-- ══════════ header ══════════ -->
+<!-- ══════════ hero + search ══════════ -->
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
 
@@ -25,40 +25,30 @@
     </div>
 
     <p class="hero-lede">
-      Everything cheap, fun and genuinely good in our four cities: activities, museums, beaches,
-      boats and bikes, plus halal and vegetarian places worth eating at.
+      Everything cheap, fun and genuinely good in our four cities — free beautiful places, boats,
+      beaches, museums, and halal and vegetarian food worth crossing town for.
       <strong>Every price is the real total for our family, in kroner.</strong>
     </p>
 
-    <!-- search -->
-    <div class="searchbar">
-      <span class="s-ico" aria-hidden="true">🔎</span>
-      <input id="q" type="search" autocomplete="off" spellcheck="false"
-             placeholder="Search anything — halal, boat, beach, free, pizza, museum, Naples…"
-             aria-label="Search activities, food and experiences">
-      <button id="q-clear" class="s-clear" aria-label="Clear search">✕</button>
-    </div>
-
-    <div class="suggests">
-      <span class="s-label">Try:</span>
-      <button class="chip ghost sm" data-suggest="halal">☪︎ halal</button>
-      <button class="chip ghost sm" data-suggest="vegetarian">🌱 vegetarian</button>
-      <button class="chip ghost sm" data-suggest="free">🆓 free</button>
-      <button class="chip ghost sm" data-suggest="swim">🏊 swim</button>
-      <button class="chip ghost sm" data-suggest="boat">⛵ boat</button>
-      <button class="chip ghost sm" data-suggest="bike">🚲 bike</button>
-      <button class="chip ghost sm" data-suggest="pizza">🍕 pizza</button>
-      <button class="chip ghost sm" data-suggest="museum">🏛️ museum</button>
-      <button class="chip ghost sm" data-suggest="sunset">🌅 sunset</button>
-      <button class="chip ghost sm" data-suggest="day-trip">🚆 day trip</button>
+    <!-- search with autocomplete -->
+    <div class="searchwrap">
+      <div class="searchbar">
+        <span class="s-ico" aria-hidden="true">🔎</span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"
+               placeholder="Search a place or an experience — boat, free view, halal, Naples…"
+               aria-label="Search places and experiences">
+        <button id="q-clear" class="s-clear" aria-label="Clear search">✕</button>
+      </div>
+      <div id="suggest" class="suggest" role="listbox" hidden></div>
     </div>
 
     <div class="hero-actions">
       <button id="gps" class="btn btn-gps">📍 Turn on location</button>
       <button id="settings-toggle" class="btn" aria-expanded="false" aria-controls="settings">⚙️ Party &amp; currency</button>
+      <a class="btn btn-ghost" href="#moods">Browse by experience ↓</a>
     </div>
 
-    <!-- settings popover -->
     <div id="settings" class="settings" hidden>
       <div class="set-row">
         <label>Adults <input id="adults" type="number" min="0" max="12" step="1"></label>
@@ -67,19 +57,30 @@
       </div>
       <div class="set-row">
         <label>NOK per € <input id="rate" type="number" min="1" max="30" step="0.1"></label>
-        <span class="set-note">All prices are converted from euros at this rate. Update it to whatever your card is giving you.</span>
+        <span class="set-note">Every price is converted from euros at this rate — change it to whatever your card is giving you.</span>
       </div>
       <div class="set-row">
-        <span class="set-note">No location yet? Preview distances from a city centre:</span>
+        <span class="set-note">No GPS right now? Preview distances from a city centre:</span>
         <span id="sim-chips" class="sim-chips"></span>
       </div>
     </div>
   </div>
 </header>
 
+<!-- ══════════ experience picker ══════════ -->
+<section id="moods" class="wrap section">
+  <div class="sec-head">
+    <div>
+      <h2 class="sec-title">What do you feel like?</h2>
+      <p class="sec-sub">Tap one and the list below changes. Tap it again to clear it.</p>
+    </div>
+  </div>
+  <div id="mood-grid" class="mood-grid"></div>
+</section>
+
 <!-- ══════════ cities ══════════ -->
-<section class="wrap section">
-  <h2 class="sec-title">Where we're going</h2>
+<section class="wrap section tight">
+  <h2 class="sec-title">Or pick a city</h2>
   <div id="city-cards" class="citycards"></div>
 </section>
 
@@ -95,7 +96,7 @@
   <div id="nearby-strip" class="strip"></div>
 </section>
 
-<!-- ══════════ filters + results ══════════ -->
+<!-- ══════════ results ══════════ -->
 <section id="results" class="wrap section">
   <div class="sec-head">
     <div>
@@ -108,26 +109,43 @@
     </div>
   </div>
 
-  <div class="filters">
-    <div id="city-chips" class="chips"></div>
-    <div id="cat-chips" class="chips"></div>
-    <div class="chips">
-      <button class="chip diet" data-diet="halal">☪︎ Halal only</button>
-      <button class="chip diet" data-diet="veg">🌱 Vegetarian only</button>
-    </div>
-    <div class="controls">
-      <label class="ctrl">
-        <span>Max <b id="budget-label">any price</b></span>
-        <input id="budget" type="range" min="0" max="700" step="20" value="700">
-      </label>
-      <label class="ctrl">
-        <span>Sort by</span>
-        <select id="sort">
+  <!-- sticky toolbar -->
+  <div class="toolbar">
+    <div id="city-chips" class="chips scroll-x"></div>
+    <div class="toolbar-right">
+      <button id="filters-toggle" class="btn btn-sm" aria-expanded="false" aria-controls="filter-panel">⚙️ Filters</button>
+      <label class="ctrl inline">
+        <span class="sr-only">Sort by</span>
+        <select id="sort" aria-label="Sort by">
           <option value="smart">Recommended for us</option>
           <option value="price">Cheapest first</option>
           <option value="rating">Best rated</option>
           <option value="distance" id="sort-dist">Closest to me</option>
         </select>
+      </label>
+    </div>
+  </div>
+
+  <div id="active-filters" class="active-filters" hidden></div>
+
+  <!-- collapsible advanced filters -->
+  <div id="filter-panel" class="filter-panel" hidden>
+    <div class="fp-row">
+      <span class="fp-label">Type</span>
+      <div id="cat-chips" class="chips"></div>
+    </div>
+    <div class="fp-row">
+      <span class="fp-label">Diet</span>
+      <div class="chips">
+        <button class="chip diet" data-diet="halal">☪︎ Halal only</button>
+        <button class="chip diet" data-diet="veg">🌱 Vegetarian only</button>
+      </div>
+    </div>
+    <div class="fp-row">
+      <span class="fp-label">Budget</span>
+      <label class="ctrl grow">
+        <span>Max <b id="budget-label">any price</b></span>
+        <input id="budget" type="range" min="0" max="700" step="20" value="700">
       </label>
       <div class="plan-pill">Saved plan total <b id="plan-total">0 kr</b></div>
     </div>
@@ -158,12 +176,15 @@
 
 <footer class="wrap foot-note">
   <p><strong>Check before you go.</strong> Ticket prices, opening days and festival dates in Italy change every season —
-     every card links to the official site. Halal certification varies by venue: look for the certificate in the window
-     and it never hurts to ask <em>“è halal?”</em>.</p>
-  <p class="small">Each card is drawn as an illustration that always works offline; when you're online a matching
-     photo loads over it from Wikipedia. On restaurant cards that photo shows the <em>cuisine</em>, not the venue.
+     every card links to the official site. Boat hire prices swing a lot between June and September, so treat them as
+     "from" figures. Halal certification varies by venue: look for the certificate in the window and it never hurts to
+     ask <em>“è halal?”</em>.</p>
+  <p class="small">Each card is drawn as an illustration that always works offline; when you're online a matching photo
+     loads over it from Wikipedia. On restaurant cards that photo shows the <em>cuisine</em>, not the venue.
      Your location never leaves your phone — distances are worked out on the device.</p>
 </footer>
+
+<button id="to-top" class="to-top" aria-label="Back to top">↑</button>
 
 <!-- ══════════ detail sheet ══════════ -->
 <div id="sheet" class="sheet" aria-hidden="true" role="dialog" aria-modal="true">
